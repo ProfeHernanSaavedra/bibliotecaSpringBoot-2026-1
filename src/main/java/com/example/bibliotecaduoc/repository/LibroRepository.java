@@ -92,5 +92,72 @@ public class LibroRepository {
         return listaLibros.size();
     }
 
+    //******* CLASE 19-03-2026********
+    public int contarLibrosPorAgno(int agno)
+    {
+        int contador = 0;
+        for (Libro libro : listaLibros) {
+            if (libro.getFechaPublicacion()== agno) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    public List<Libro>buscarPorAutor(String autor)
+    {
+        List<Libro> librosAutores=new ArrayList<>();
+
+        for (Libro libro : listaLibros) {
+            if (libro.getAutor().equalsIgnoreCase(autor)) {
+                librosAutores.add(libro);
+            }
+        }
+        return librosAutores;
+    }
+
+    public Libro buscarLibroMasAntiguo()
+    {
+        if (listaLibros.isEmpty()) {
+            return null;
+        }
+
+        Libro masAntiguo = listaLibros.get(0);
+
+        for (Libro libro : listaLibros) {
+            if (libro.getFechaPublicacion()< masAntiguo.getFechaPublicacion()) {
+                masAntiguo= libro;
+            }
+        }
+        return masAntiguo;
+
+    } 
+
+    public Libro buscarLibroMasNuevo()
+    {
+        if (listaLibros.isEmpty()) {
+            return null;
+        }
+
+        Libro masNuevo = listaLibros.get(0);
+
+        for (Libro libro : listaLibros) {
+            if (libro.getFechaPublicacion() > masNuevo.getFechaPublicacion()) {
+                masNuevo= libro;
+            }
+        }
+        return masNuevo;
+
+    } 
+
+    public List<Libro> listarLibrosOrdenandosPorAgno(){
+
+        List<Libro> copiaListaLibros= new ArrayList<>(listaLibros);
+
+        copiaListaLibros.sort((l1,l2)-> Integer.compare(l1.getFechaPublicacion(), l2.getFechaPublicacion()));
+
+        return copiaListaLibros;
+    }
+
 
 }

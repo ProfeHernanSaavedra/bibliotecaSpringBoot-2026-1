@@ -34,7 +34,7 @@ public class LibroService {
         libroRepository.eliminar(id);
         return "libro eliminado";
     }
-    
+
      public int totalLibros(){
         return libroRepository.totalLibros();
     }
@@ -42,5 +42,30 @@ public class LibroService {
     public Libro getLibriIsbn(String isbn){
         return libroRepository.buscarPorIsbn(isbn);
     }
+
+    //****CLASE 19-03-2026 ******/
+    public int getCantidadLibrosPorAgno(int agno)
+    {
+        return libroRepository.contarLibrosPorAgno(agno);
+    }
+
+    public List<Libro> getLibrosPorAutor(String autor)
+    {
+        return libroRepository.buscarPorAutor(autor);
+    }
+
+    public Libro getLibroMasAntiguo(){
+        return libroRepository.buscarLibroMasAntiguo();
+    }
+
+    public Libro getLibroMasNuevo(){
+        return libroRepository.buscarLibroMasNuevo();
+    }
+
+    public List<Libro> getLibrosOrdenadosPorAgno()
+    {
+        return libroRepository.listarLibrosOrdenandosPorAgno();
+    }
+
 
 }

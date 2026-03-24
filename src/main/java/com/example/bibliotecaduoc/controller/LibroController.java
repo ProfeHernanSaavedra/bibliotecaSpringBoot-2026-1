@@ -63,5 +63,31 @@ public class LibroController {
         return libroService.getLibriIsbn(isbn);
     }
 
+    @GetMapping("/agno/{agno}/cantidad")
+    public int cantidadLibrosPorAgno(@PathVariable int agno) {
+        return libroService.getCantidadLibrosPorAgno(agno);
+    }
+    
+    @GetMapping("/autor/{autor}")
+    public List<Libro> buscarPorAutor(@PathVariable String autor) {
+        return libroService.getLibrosPorAutor(autor);
+    }
+
+    @GetMapping("/masAntiguo")
+    public Libro buscarLibroMasAntiguo() {
+        return libroService.getLibroMasAntiguo();
+    }
+
+    @GetMapping("/masNuevo")
+    public Libro buscarLibroMasNuevo() {
+        return libroService.getLibroMasNuevo();
+    }
+
+     @GetMapping("/ordenados/agno")
+    public List<Libro> listarOrdandosPorAgno() {
+        return libroService.getLibrosOrdenadosPorAgno();
+    }
+
+
 
 }
