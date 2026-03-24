@@ -53,5 +53,15 @@ public class LibroController {
         return libroService.deleteLibro(id);
     }
 
+     @GetMapping("/total")
+    public int totalLibros() {
+        return libroService.totalLibros();
+    }
+    
+    @GetMapping("/isbn/{isbn}")
+    public Libro buscarPorIsbn(@PathVariable String isbn) {
+        return libroService.getLibriIsbn(isbn);
+    }
+
 
 }

@@ -34,5 +34,13 @@ public class LibroService {
         libroRepository.eliminar(id);
         return "libro eliminado";
     }
+    
+     public int totalLibros(){
+        return libroRepository.totalLibros();
+    }
+
+    public Libro getLibriIsbn(String isbn){
+        return libroRepository.buscarPorIsbn(isbn);
+    }
 
 }
